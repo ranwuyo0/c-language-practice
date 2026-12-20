@@ -1,0 +1,48 @@
+#include<stdio.h>
+int main (void){
+    int count=0,day,n,m,i,j;
+    char ch[100][100],mark[100][100];
+    scanf("%d%d",&n,&m);
+    for(i=1;i<=n;i++){
+        scanf("%s",ch[i]+1);
+    }
+    for(i=1;i<=n;i++){
+        for(j=1;j<=n;j++){
+            mark[i][j]=ch[i][j];
+        }
+    }
+    for(day=2;day<=m;day++){
+        for(i=1;i<=n;i++){
+            for(j=1;j<=n;j++){
+                if(ch[i][j]=='@'){
+                    if(i>1 && ch[i-1][j]=='.'){
+                        mark[i-1][j]='@';
+                    }
+                    if(j<n && ch[i][j+1]=='.'){
+                        mark[i][j+1]='@';
+                    }
+                    if(j>1 && ch[i][j-1]=='.'){
+                        mark[i][j-1]='@';
+                    }
+                    if(i<n && ch[i+1][j]=='.'){
+                        mark[i+1][j]='@';
+                    }
+                }
+            }
+        }
+        for(i=1;i<=n;i++){
+            for(j=1;j<=n;j++){
+                ch[i][j]=mark[i][j];
+            }
+        }
+    }
+    for(i=1;i<=n;i++){
+        for(j=1;j<=n;j++){
+            if(ch[i][j]=='@'){
+                count++;
+            }
+        }
+    }
+    printf("%d\n",count);
+    return 0;
+}
